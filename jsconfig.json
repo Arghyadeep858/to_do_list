@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2022",
+    "moduleDetection": "force"
+  },
+  "exclude": ["node_modules"]
+}

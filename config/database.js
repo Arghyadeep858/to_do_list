@@ -1,7 +1,7 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
-const connection = mysql.createPool({
+const pool = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
@@ -11,6 +11,17 @@ const connection = mysql.createPool({
     queueLimit: 0
 });
 
+const testConnection = async () => {
+    try {
+        const conn = await pool.getConnection();
+        console.log('Connected to the database');
+        conn.release();
+    } catch (error) {
+        console.error('Error getting connection:', error);
+        process.exit(1);
+    }
+};
 
+testConnection();
 
-module.exports = connection;
+module.exports = pool;
